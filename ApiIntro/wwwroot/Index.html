@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LessonAPI - İdarəetmə paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== AUTH SCREEN ==================== -->
+    <div id="auth-screen" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <span class="logo-badge">L</span>
+                <span class="logo-text">LessonAPI</span>
+            </div>
+
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Daxil ol</button>
+                <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Qeydiyyat</button>
+            </div>
+
+            <div id="auth-error" class="alert-error hidden"></div>
+            <div id="auth-success" class="alert-success hidden"></div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="rufet12@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Şifrə</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn-primary w-full">Daxil ol</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Ad Soyad</label>
+                    <input type="text" id="reg-fullname" placeholder="Rüfət Məmmədov" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" placeholder="rufet12@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Şifrə</label>
+                    <input type="password" id="reg-password" placeholder="Minimum 6 simvol (rəqəm və hərf)" minlength="6" required>
+                </div>
+                <button type="submit" class="btn-primary w-full">Qeydiyyatdan keç</button>
+            </form>
+
+            <!-- Registered Users History -->
+            <div id="registered-users-box" class="reg-history hidden">
+                <div class="reg-history-title">Qeydiyyatdan keçmiş istifadəçilər:</div>
+                <div id="registered-users-list" class="reg-history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN DASHBOARD ==================== -->
+    <div id="dashboard-screen" class="layout hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-badge">L</span>
+                <span class="logo-title">LessonAPI</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button id="nav-departments" class="nav-item active" onclick="switchSection('departments')">
+                    Şöbələr
+                </button>
+                <button id="nav-employees" class="nav-item" onclick="switchSection('employees')">
+                    İşçilər
+                </button>
+                <button id="nav-products" class="nav-item" onclick="switchSection('products')">
+                    Məhsullar
+                </button>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title">İdarəetmə paneli</div>
+                <div class="topbar-user">
+                    <span id="user-email-display" class="user-email"></span>
+                    <button class="btn-outline" onclick="logout()">Çıxış</button>
+                </div>
+            </header>
+
+            <!-- ==================== DEPARTMENTS SECTION ==================== -->
+            <main id="section-departments" class="content">
+                <div class="page-header">
+                    <h1>Şöbələr</h1>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-outline" onclick="seedDefaultDepartments()">+ Hazır şöbələr əlavə et</button>
+                        <button class="btn-primary" onclick="openDeptModal()">+ Yeni şöbə</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="filter-bar">
+                        <div class="filter-search">
+                            <label>Axtarış</label>
+                            <input type="text" id="dept-search" placeholder="Şöbə adı" onkeyup="if(event.key==='Enter') loadDepartments(1)">
+                        </div>
+                        <div class="filter-size">
+                            <label>Səhifə ölçüsü</label>
+                            <select id="dept-pagesize" onchange="loadDepartments(1)">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+                            </select>
+                        </div>
+                        <div class="filter-action">
+                            <button class="btn-outline" onclick="loadDepartments(1)">Axtar</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ad</th>
+                                    <th>Ünvan</th>
+                                    <th>Təsvir</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dept-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div id="dept-pagination-info" class="pagination-info">1 / 1 səhifə · 0 nəticə</div>
+                        <div class="pagination-controls">
+                            <button id="dept-prev-btn" class="btn-outline" onclick="changeDeptPage(-1)">Əvvəlki</button>
+                            <button id="dept-next-btn" class="btn-outline" onclick="changeDeptPage(1)">Sonrakı</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ==================== EMPLOYEES SECTION ==================== -->
+            <main id="section-employees" class="content hidden">
+                <div class="page-header">
+                    <h1>İşçilər</h1>
+                    <button class="btn-primary" onclick="openEmpModal()">+ Yeni işçi</button>
+                </div>
+
+                <div class="card">
+                    <div class="filter-bar">
+                        <div class="filter-search">
+                            <label>Axtarış</label>
+                            <input type="text" id="emp-search" placeholder="Ad, soyad və ya email" onkeyup="if(event.key==='Enter') loadEmployees(1)">
+                        </div>
+                        <div class="filter-size">
+                            <label>Səhifə ölçüsü</label>
+                            <select id="emp-pagesize" onchange="loadEmployees(1)">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="20">20</option>
+                            </select>
+                        </div>
+                        <div class="filter-action">
+                            <button class="btn-outline" onclick="loadEmployees(1)">Axtar</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ad Soyad</th>
+                                    <th>Vəzifə (Peşə)</th>
+                                    <th>Email</th>
+                                    <th>Maaş</th>
+                                    <th>Şöbə</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="emp-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div id="emp-pagination-info" class="pagination-info">1 / 1 səhifə · 0 nəticə</div>
+                        <div class="pagination-controls">
+                            <button id="emp-prev-btn" class="btn-outline" onclick="changeEmpPage(-1)">Əvvəlki</button>
+                            <button id="emp-next-btn" class="btn-outline" onclick="changeEmpPage(1)">Sonrakı</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ==================== PRODUCTS SECTION ==================== -->
+            <main id="section-products" class="content hidden">
+                <div class="page-header">
+                    <h1>Məhsullar</h1>
+                    <button class="btn-primary" onclick="openProdModal()">+ Yeni məhsul</button>
+                </div>
+
+                <div class="card">
+                    <div class="filter-bar">
+                        <div class="filter-search">
+                            <label>Axtarış</label>
+                            <input type="text" id="prod-search" placeholder="Məhsul adı" onkeyup="if(event.key==='Enter') loadProducts()">
+                        </div>
+                        <div class="filter-action">
+                            <button class="btn-outline" onclick="loadProducts()">Axtar</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Məhsul adı</th>
+                                    <th>Kateqoriya</th>
+                                    <th>Qiymət</th>
+                                    <th>Say (Stok)</th>
+                                    <th>Əməliyyatlar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prod-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div id="prod-pagination-info" class="pagination-info">1 / 1 səhifə · 0 nəticə</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Department Modal -->
+    <div id="dept-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="dept-modal-title">Yeni şöbə</h3>
+                <button class="close-btn" onclick="closeModal('dept-modal')">&times;</button>
+            </div>
+            <div id="dept-modal-error" class="alert-error hidden"></div>
+            <form onsubmit="saveDepartment(event)">
+                <input type="hidden" id="dept-id">
+                <div class="form-group">
+                    <label>Ad *</label>
+                    <input type="text" id="dept-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Ünvan *</label>
+                    <input type="text" id="dept-address" required>
+                </div>
+                <div class="form-group">
+                    <label>Təsvir</label>
+                    <textarea id="dept-description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Şəkil (istəyə bağlı)</label>
+                    <input type="file" id="dept-image-file" accept="image/*">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="closeModal('dept-modal')">Ləğv et</button>
+                    <button type="submit" class="btn-primary">Yadda saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="emp-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="emp-modal-title">Yeni işçi</h3>
+                <button class="close-btn" onclick="closeModal('emp-modal')">&times;</button>
+            </div>
+            <div id="emp-modal-error" class="alert-error hidden"></div>
+            <form onsubmit="saveEmployee(event)">
+                <input type="hidden" id="emp-id">
+                <div class="form-group">
+                    <label>Ad *</label>
+                    <input type="text" id="emp-firstname" required>
+                </div>
+                <div class="form-group">
+                    <label>Soyad *</label>
+                    <input type="text" id="emp-lastname" required>
+                </div>
+                <div class="form-group">
+                    <label>Email * (unikal olmalıdır)</label>
+                    <input type="email" id="emp-email" placeholder="ishci1@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Vəzifə / Peşə * (siyahıdan seçin və ya yazın)</label>
+                    <input type="text" id="emp-position" list="professions-list" placeholder="Backend Developer (.NET)" required>
+                    <datalist id="professions-list">
+                        <option value="Backend Developer (.NET)">
+                        <option value="Frontend Developer">
+                        <option value="Full-Stack Developer">
+                        <option value="UI/UX Dizayner">
+                        <option value="Layihə Meneceri (PM)">
+                        <option value="Satış Meneceri">
+                        <option value="Mühasib">
+                        <option value="HR Mütəxəssisi">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label>Maaş *</label>
+                    <input type="number" step="0.01" id="emp-salary" value="1000" required>
+                </div>
+                <div class="form-group">
+                    <label>Şöbə *</label>
+                    <select id="emp-department-id" required></select>
+                    <small id="no-dept-hint" class="hidden" style="color:#b71c1c; display:block; margin-top:4px;">
+                        Şöbə tapılmadı! Əvvəlcə "Şöbələr" bölməsindən şöbə yaradın.
+                    </small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="closeModal('emp-modal')">Ləğv et</button>
+                    <button type="submit" class="btn-primary">Yadda saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="prod-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="prod-modal-title">Yeni məhsul</h3>
+                <button class="close-btn" onclick="closeModal('prod-modal')">&times;</button>
+            </div>
+            <form onsubmit="saveProduct(event)">
+                <input type="hidden" id="prod-id">
+                <div class="form-group">
+                    <label>Məhsulun adı *</label>
+                    <input type="text" id="prod-name" placeholder="Məsələn: MacBook Pro M3" required>
+                </div>
+                <div class="form-group">
+                    <label>Kateqoriya</label>
+                    <input type="text" id="prod-category" list="prod-categories" placeholder="Elektronika">
+                    <datalist id="prod-categories">
+                        <option value="Elektronika">
+                        <option value="Ofis avadanlığı">
+                        <option value="Aksesuarlar">
+                        <option value="Proqram təminatı">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label>Qiymət (₼) *</label>
+                    <input type="number" step="0.01" id="prod-price" value="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Stok sayı</label>
+                    <input type="number" id="prod-stock" value="10">
+                </div>
+                <div class="form-group">
+                    <label>Təsvir</label>
+                    <textarea id="prod-description" rows="2"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="closeModal('prod-modal')">Ləğv et</button>
+                    <button type="submit" class="btn-primary">Yadda saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Details Modal -->
+    <div id="view-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="view-modal-title">Ətraflı məlumat</h3>
+                <button class="close-btn" onclick="closeModal('view-modal')">&times;</button>
+            </div>
+            <div id="view-modal-body" class="view-details"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-outline" onclick="closeModal('view-modal')">Bağla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Upload Modal for Department (uses PUT /api/Departments/{id} with [FromForm] ImageFile) -->
+    <div id="image-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Şöbəyə şəkil əlavə et</h3>
+                <button class="close-btn" onclick="closeModal('image-modal')">&times;</button>
+            </div>
+            <div id="img-modal-error" class="alert-error hidden"></div>
+            <form onsubmit="uploadDepartmentImage(event)">
+                <input type="hidden" id="img-dept-id">
+                <div class="form-group">
+                    <label>Fayl seçin (JPG, PNG)</label>
+                    <input type="file" id="img-file-input" accept="image/*" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" onclick="closeModal('image-modal')">Ləğv et</button>
+                    <button type="submit" class="btn-primary">Yüklə</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

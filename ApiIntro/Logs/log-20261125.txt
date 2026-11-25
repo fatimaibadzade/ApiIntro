@@ -1,0 +1,116 @@
+    2026-11-25 15:34:47.833 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7006
+2026-11-25 15:34:47.860 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5031
+2026-11-25 15:34:48.045 +04:00 [INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-11-25 15:34:48.047 +04:00 [INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-11-25 15:34:48.049 +04:00 [INF] Microsoft.Hosting.Lifetime - Content root path: C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro
+2026-11-25 15:36:49.031 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET / responded 307 in 1.0330 ms
+2026-11-25 15:36:49.083 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET / responded 404 in 19.0766 ms
+2026-11-25 15:36:55.301 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /Index.html responded 200 in 48.3001 ms
+2026-11-25 15:36:55.323 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /style.css responded 200 in 11.3432 ms
+2026-11-25 15:36:55.346 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /app.js responded 200 in 34.0820 ms
+2026-11-25 15:36:55.423 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /api/Departments responded 401 in 60.1689 ms
+2026-11-25 15:36:56.328 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/ responded 200 in 139.1269 ms
+2026-11-25 15:36:56.340 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/scalar.aspnetcore.js responded 304 in 4.4570 ms
+2026-11-25 15:36:56.349 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/scalar.js responded 304 in 13.3941 ms
+2026-11-25 15:36:56.509 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /openapi/v1.json responded 200 in 22.8617 ms
+2026-11-25 15:39:03.391 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7006
+2026-11-25 15:39:03.415 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5031
+2026-11-25 15:39:03.598 +04:00 [INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-11-25 15:39:03.601 +04:00 [INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-11-25 15:39:03.602 +04:00 [INF] Microsoft.Hosting.Lifetime - Content root path: C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro
+2026-11-25 15:39:09.605 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/register responded 200 in 3199.6283 ms
+2026-11-25 15:39:31.331 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/login responded 200 in 192.6142 ms
+2026-11-25 15:40:29.008 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/refresh-token responded 400 in 35.3276 ms
+2026-11-25 15:40:53.588 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/revoke responded 401 in 6.5572 ms
+2026-11-25 15:41:01.224 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/revoke responded 401 in 11.4240 ms
+2026-11-25 16:25:34.552 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7006
+2026-11-25 16:25:34.577 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5031
+2026-11-25 16:25:34.758 +04:00 [INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-11-25 16:25:34.760 +04:00 [INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-11-25 16:25:34.762 +04:00 [INF] Microsoft.Hosting.Lifetime - Content root path: C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro
+2026-11-25 16:25:53.669 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET / responded 307 in 0.9884 ms
+2026-11-25 16:25:53.736 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET / responded 404 in 18.2294 ms
+2026-11-25 16:25:59.115 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /Index.html responded 304 in 2.8258 ms
+2026-11-25 16:25:59.131 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /style.css responded 304 in 0.3533 ms
+2026-11-25 16:25:59.131 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /app.js responded 304 in 0.3575 ms
+2026-11-25 16:26:00.027 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/ responded 200 in 147.1526 ms
+2026-11-25 16:26:00.042 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/scalar.aspnetcore.js responded 304 in 9.1036 ms
+2026-11-25 16:26:00.052 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/scalar.js responded 304 in 19.2568 ms
+2026-11-25 16:26:00.204 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /openapi/v1.json responded 200 in 24.0487 ms
+2026-11-25 16:26:28.002 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/register responded 400 in 132.8320 ms
+2026-11-25 16:27:19.245 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/register responded 400 in 8.4920 ms
+2026-11-25 16:27:30.790 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/register responded 200 in 2091.9470 ms
+2026-11-25 16:32:39.329 +04:00 [FTL]  - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro\Program.cs:line 101
+2026-11-25 16:32:55.648 +04:00 [FTL]  - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro\Program.cs:line 101
+2026-11-25 16:33:45.643 +04:00 [FTL]  - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro\Program.cs:line 101
+2026-11-25 16:33:50.086 +04:00 [FTL]  - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro\Program.cs:line 101
+2026-11-25 16:33:59.969 +04:00 [FTL]  - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro\Program.cs:line 101
+2026-11-25 16:34:32.753 +04:00 [FTL]  - Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro\Program.cs:line 101
+2026-11-25 16:38:12.867 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: https://localhost:7006
+2026-11-25 16:38:12.890 +04:00 [INF] Microsoft.Hosting.Lifetime - Now listening on: http://localhost:5031
+2026-11-25 16:38:13.069 +04:00 [INF] Microsoft.Hosting.Lifetime - Application started. Press Ctrl+C to shut down.
+2026-11-25 16:38:13.072 +04:00 [INF] Microsoft.Hosting.Lifetime - Hosting environment: Development
+2026-11-25 16:38:13.074 +04:00 [INF] Microsoft.Hosting.Lifetime - Content root path: C:\Users\fatimaeibad\Desktop\ApiIntro\ApiIntro
+2026-11-25 16:38:25.703 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET / responded 307 in 0.9949 ms
+2026-11-25 16:38:25.772 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET / responded 404 in 18.5263 ms
+2026-11-25 16:38:29.474 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /Index.html responded 304 in 2.8620 ms
+2026-11-25 16:38:29.489 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /style.css responded 304 in 0.2495 ms
+2026-11-25 16:38:29.489 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /app.js responded 304 in 0.2232 ms
+2026-11-25 16:38:30.409 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/ responded 200 in 149.2065 ms
+2026-11-25 16:38:30.423 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/scalar.aspnetcore.js responded 304 in 7.5857 ms
+2026-11-25 16:38:30.433 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /scalar/scalar.js responded 304 in 17.5780 ms
+2026-11-25 16:38:30.590 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP GET /openapi/v1.json responded 200 in 23.2524 ms
+2026-11-25 16:39:01.490 +04:00 [INF] ApiIntro.Controllers.AuthController - New user registered successfully: fidan@gmail.com (UserId: 8096fcc3-d1fb-470f-94ef-01490adf6da4)
+2026-11-25 16:39:01.504 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/register responded 200 in 1341.6430 ms
+2026-11-25 16:39:51.135 +04:00 [WRN] ApiIntro.Controllers.AuthController - Failed login attempt for email fidan@gmal.com.
+2026-11-25 16:39:51.143 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/login responded 401 in 77.2239 ms
+2026-11-25 16:40:22.851 +04:00 [INF] ApiIntro.Controllers.AuthController - User logged in successfully: fidan@gmail.com (UserId: 8096fcc3-d1fb-470f-94ef-01490adf6da4)
+2026-11-25 16:40:22.859 +04:00 [INF] Serilog.AspNetCore.RequestLoggingMiddleware - HTTP POST /api/Auth/login responded 200 in 147.8033 ms
